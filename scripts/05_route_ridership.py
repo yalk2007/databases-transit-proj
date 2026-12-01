@@ -17,8 +17,19 @@ COL_TOTAL = 'ridership_total'
 COL_AVERAGE = 'ridership_average'
 
 # dataset line name -> our route_name, for names that don't match automatically.
-# Mode totals (Bus, Commuter Rail, Ferry, Heavy Rail, ...) have no single route and are dropped.
-LINE_TO_ROUTE = {}
+# Totals the MBTA doesn't break out by route go to the combined routes from script 03.
+# Not mapped, because they're sums of other rows and would double count:
+#   All Bus = Bus + Silver Line + Private Bus + Trackless Trolley
+#   Heavy Rail = Red + Orange + Blue;  Light Rail = Green + Mattapan
+# Private Bus and Trackless Trolley stop before 2024 and are dropped.
+# Before July 2022 Mattapan has no row of its own and is included in Green Line.
+LINE_TO_ROUTE = {
+    'Green Line': 'Green Line (all branches)',
+    'Silver Line': 'Silver Line (all routes)',
+    'Bus': 'Bus (all local routes)',
+    'Commuter Rail': 'Commuter Rail (all lines)',
+    'Ferry': 'Ferry (all routes)',
+}
 
 df = pd.concat([tidy_columns(pd.read_csv(f, dtype=str))
                 for f in find_files(RAW / 'mbta_ridership', '*.csv')], ignore_index=True)

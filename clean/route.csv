@@ -402,3 +402,8 @@ route_id,mode_id,route_name
 401,2,Worcester Line Shuttle
 402,2,Worcester Line Shuttle
 403,6,The RIDE
+404,1,Green Line (all branches)
+405,2,Silver Line (all routes)
+406,2,Bus (all local routes)
+407,3,Commuter Rail (all lines)
+408,4,Ferry (all routes)

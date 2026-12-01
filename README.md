@@ -48,8 +48,12 @@ in by hand from MBTA fare announcements.
 - The RIDE: one mode with one route; systemwide monthly ridership only.
 - Ridership: the current "Monthly Ridership By Mode and Line" dataset (July 2018 on), not
   the "(archive)" one. It reports Red, Orange, Blue, Mattapan and The RIDE individually;
-  Green Line, Silver Line, bus, commuter rail and ferry are mode totals only, so those
-  routes have no route_ridership rows.
+  Green Line, Silver Line, bus, commuter rail and ferry come only as totals, so they're
+  stored on five combined routes ("Green Line (all branches)", "Bus (all local routes)",
+  etc.). The real branches and bus/rail routes have stations but no ridership rows.
+  The combined routes don't overlap, so summing ridership by mode is safe; the overlapping
+  totals (All Bus, Heavy Rail, Light Rail) are dropped. Before July 2022 Mattapan
+  ridership is included in Green Line.
 - Bluebikes: trips are matched to the current station list by name. An old Boston name
   whose trip coordinates are within 50 m of a current station counts as that station
   renamed (`NAME_FIXES` in script 04); trips at stations outside Boston are dropped.

@@ -27,9 +27,18 @@ use_short = (routes['mode_id'] == 2) & (short != '')
 routes['route_name'] = short.where(use_short, routes['route_long_name'])
 routes = routes.reset_index(drop=True)
 routes['route_id_new'] = routes.index + 1
-ride = pd.DataFrame({'route_id': ['THE_RIDE'], 'mode_id': [6], 'route_name': ['The RIDE'],
-                     'route_id_new': [len(routes) + 1]})
-routes = pd.concat([routes, ride], ignore_index=True)
+# extra routes with no GTFS equivalent, added at the end so GTFS route IDs stay stable.
+# The combined routes hold ridership the MBTA only reports as a total (see script 05);
+# they don't overlap each other, so summing route_ridership by mode doesn't double count.
+EXTRA = [('THE_RIDE', 6, 'The RIDE'),
+         ('COMBINED_GREEN', 1, 'Green Line (all branches)'),
+         ('COMBINED_SILVER', 2, 'Silver Line (all routes)'),
+         ('COMBINED_BUS', 2, 'Bus (all local routes)'),
+         ('COMBINED_CR', 3, 'Commuter Rail (all lines)'),
+         ('COMBINED_FERRY', 4, 'Ferry (all routes)')]
+extra = pd.DataFrame(EXTRA, columns=['route_id', 'mode_id', 'route_name'])
+extra['route_id_new'] = range(len(routes) + 1, len(routes) + 1 + len(extra))
+routes = pd.concat([routes, extra], ignore_index=True)
 
 # ---------- MBTA stations (parent stations) ----------
 stops = pd.read_csv(g / 'stops.txt', dtype=str)
