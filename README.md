@@ -74,3 +74,14 @@ in by hand from MBTA fare announcements.
   renamed (`NAME_FIXES` in script 04); trips at stations outside Boston are dropped.
 - Years compared: ACS 5-year 2020 and 2024 (2020 is the first on 2020 tract boundaries);
   Bluebikes 2019 and 2024.
+
+## Fare sources (`clean/fare_schedule.csv`)
+
+- MBTA, 2016 to 2019, and current MBTA prices (no MBTA fare increase since July 1, 2019):
+  https://www.mbta.com/fare-proposal-2019/fare-prices ("Until June 30, 2019" / "As of July 1, 2019").
+  The "until June 30, 2019" prices date from the July 1, 2016 increase:
+  https://www.masstransitmag.com/technology/fare-collection/press-release/12227683/
+- Current MBTA prices checked against https://www.mbta.com/fares/commuter-rail-fares/zones and
+  https://www.mbta.com/fares/ferry-fares
+- Bluebikes: annual $119 to $129 in January 2023 (https://patch.com/massachusetts/brookline/bluebikes-price-increases-take-effect-soon),
+  $129 to $133.50 on April 11, 2024 (https://985thesportshub.com/2024/03/14/boston-bluebikes-rate-changes/)
