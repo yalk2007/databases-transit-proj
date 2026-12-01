@@ -8,6 +8,7 @@ from utils import RAW, GEO, find_files, tidy_columns, need, points, save
 
 COL_TIME, COL_TYPE, COL_LAT, COL_LON = 'dispatch_ts', 'mode_type', 'lat', 'long'   # CHECK
 MAX_DISTANCE_M = 800          # about a 10-minute walk
+TRACT_SNAP_M = 150            # crashes this close to a tract edge are assigned to that tract
 STATION_MODES = None          # None = all stations; e.g. [1, 3] for subway + commuter rail only
 
 df = pd.concat([tidy_columns(pd.read_csv(f, dtype=str)) for f in find_files(RAW / 'crashes', '*.csv')],
@@ -26,6 +27,15 @@ crashes['crash_key'] = crashes.index
 tracts = gpd.read_file(GEO / 'boston_tracts.geojson').to_crs(crashes.crs)
 crashes = gpd.sjoin(crashes, tracts, how='left', predicate='within').drop(columns='index_right')
 crashes = crashes.drop_duplicates('crash_key').rename(columns={'GEOID': 'tract_id'})
+# crashes just outside every tract (bridges, piers, shoreline) go to the nearest tract
+# within TRACT_SNAP_M; anything farther is treated as outside Boston
+miss = crashes['tract_id'].isna()
+snapped = gpd.sjoin_nearest(crashes.loc[miss, ['crash_key', 'geometry']], tracts[['GEOID', 'geometry']],
+                            how='left', max_distance=TRACT_SNAP_M).drop_duplicates('crash_key')
+crashes.loc[miss, 'tract_id'] = snapped.set_index('crash_key')['GEOID'].reindex(
+    crashes.loc[miss, 'crash_key']).to_numpy()
+print(f"{snapped['GEOID'].notna().sum()} of {miss.sum()} crashes outside tracts snapped to "
+      f"the nearest tract within {TRACT_SNAP_M} m")
 
 stations = gpd.read_file(GEO / 'stations.geojson').to_crs(crashes.crs)
 if STATION_MODES:

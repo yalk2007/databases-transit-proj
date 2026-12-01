@@ -29,6 +29,19 @@ Raw downloads go in `raw/` (not committed). Scripts in `scripts/` turn them into
     python scripts/05_route_ridership.py  # route_ridership
     python scripts/06_collisions.py       # collision
 
+Rerun 04 and 06 whenever 03 changes, since station IDs can shift.
+
+## 4. Load into MySQL
+
+Run from this top folder:
+
+    mysql -u root -p < create_database_publictransit.sql
+    mysql --local-infile=1 -u root -p < load_data_publictransit.sql
+
+The server must allow local loads once (`SET GLOBAL local_infile = 1;`). In MySQL Workbench,
+add `OPT_LOCAL_INFILE=1` under the connection's Advanced > Others, and use full paths to
+`clean/` in the load script. The script ends with row counts to check against the CSVs.
+
 Lines marked `# CHECK` hold column names that may differ in your download; a script
 stops with the real column names if one is wrong. `clean/fare_schedule.csv` is filled
 in by hand from MBTA fare announcements.
@@ -42,8 +55,10 @@ in by hand from MBTA fare announcements.
 ## Cleaning decisions
 
 - Tracts: 2020 boundaries; each assigned to the neighborhood it overlaps most by area.
-- Stations: MBTA parent stations + Boston Bluebikes docks; stations outside Boston dropped.
-- Collisions: nearest station within 800 m, otherwise none. Source times are UTC and are
+- Stations: MBTA parent stations, plus standalone non-bus stops (ferry docks have no parent
+  station), + Boston Bluebikes docks; stations outside Boston dropped. Bus stops aren't stations.
+- Collisions: nearest station within 800 m, otherwise none. A crash just outside every tract
+  (bridges, piers, shoreline) goes to the nearest tract within 150 m; farther ones get no tract. Source times are UTC and are
   stored as Boston local time.
 - The RIDE: one mode with one route; systemwide monthly ridership only.
 - Ridership: the current "Monthly Ridership By Mode and Line" dataset (July 2018 on), not

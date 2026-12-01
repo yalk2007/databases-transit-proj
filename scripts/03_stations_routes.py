@@ -43,7 +43,6 @@ routes = pd.concat([routes, extra], ignore_index=True)
 # ---------- MBTA stations (parent stations) ----------
 stops = pd.read_csv(g / 'stops.txt', dtype=str)
 stops['parent'] = stops['parent_station'].fillna(stops['stop_id'])
-parents = stops[stops['location_type'] == '1'].copy()
 
 trips = pd.read_csv(g / 'trips.txt', dtype=str, usecols=['trip_id', 'route_id'])
 st = pd.read_csv(g / 'stop_times.txt', dtype=str, usecols=['trip_id', 'stop_id', 'stop_sequence'])
@@ -52,6 +51,12 @@ st = st.merge(trips, on='trip_id').merge(stops[['stop_id', 'parent']], on='stop_
 st = st.merge(routes[['route_id', 'mode_id', 'route_id_new']], on='route_id')
 
 modes_per_station = st.groupby('parent')['mode_id'].agg(set)
+# stations = GTFS parent stations, plus standalone stops (no parent) served by a non-bus
+# mode; ferry docks are standalone stops. Plain bus stops are still left out.
+non_bus = modes_per_station[modes_per_station.map(lambda m: bool(m - {2}))].index
+standalone = (stops['location_type'].fillna('0').isin(['0', ''])
+              & stops['parent_station'].isna() & stops['stop_id'].isin(non_bus))
+parents = stops[(stops['location_type'] == '1') | standalone].copy()
 parents['mode_id'] = parents['stop_id'].map(
     lambda p: next((m for m in MODE_PRIORITY if m in modes_per_station.get(p, set())), None))
 parents = parents.dropna(subset=['mode_id'])
