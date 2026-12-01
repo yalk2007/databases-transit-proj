@@ -1,0 +1,404 @@
+route_id,mode_id,route_name
+1,1,Red Line
+2,1,Mattapan Line
+3,1,Orange Line
+4,1,Green Line B
+5,1,Green Line C
+6,1,Green Line D
+7,1,Green Line E
+8,1,Blue Line
+9,2,SL1
+10,2,SL2
+11,2,SL3
+12,2,SL4
+13,2,SL5
+14,2,SLW
+15,3,Fairmount Line
+16,3,Fall River/New Bedford Line
+17,3,Fitchburg Line
+18,3,Framingham/Worcester Line
+19,3,Franklin/Foxboro Line
+20,3,Greenbush Line
+21,3,Haverhill Line
+22,3,Kingston Line
+23,3,Lowell Line
+24,3,Needham Line
+25,3,Newburyport/Rockport Line
+26,3,Providence/Stoughton Line
+27,3,Foxboro Event Service
+28,3,CapeFLYER
+29,4,Charlestown Ferry
+30,4,Hingham Ferry
+31,4,Hingham/Hull Ferry
+32,4,East Boston Ferry
+33,4,Lynn Ferry
+34,4,Winthrop Ferry
+35,4,Quincy Ferry
+36,4,Winthrop/Quincy Ferry
+37,4,Harbor Loop Ferry
+38,2,CT3
+39,2,1
+40,2,4
+41,2,7
+42,2,8
+43,2,9
+44,2,10
+45,2,11
+46,2,14
+47,2,15
+48,2,16
+49,2,17
+50,2,18
+51,2,19
+52,2,21
+53,2,22
+54,2,23
+55,2,24
+56,2,26
+57,2,28
+58,2,29
+59,2,30
+60,2,31
+61,2,32
+62,2,33
+63,2,34
+64,2,34E
+65,2,35
+66,2,36
+67,2,37
+68,2,38
+69,2,39
+70,2,40
+71,2,41
+72,2,42
+73,2,43
+74,2,44
+75,2,45
+76,2,47
+77,2,50
+78,2,51
+79,2,52
+80,2,55
+81,2,57
+82,2,59
+83,2,60
+84,2,61
+85,2,62
+86,2,64
+87,2,65
+88,2,66
+89,2,67
+90,2,68
+91,2,69
+92,2,70
+93,2,71
+94,2,73
+95,2,74
+96,2,75
+97,2,76
+98,2,77
+99,2,78
+100,2,80
+101,2,83
+102,2,85
+103,2,86
+104,2,87
+105,2,88
+106,2,89
+107,2,89/93
+108,2,90
+109,2,91
+110,2,92
+111,2,93
+112,2,94
+113,2,95
+114,2,96
+115,2,97
+116,2,99
+117,2,100
+118,2,101
+119,2,104
+120,2,105
+121,2,106
+122,2,108
+123,2,109
+124,2,110
+125,2,111
+126,2,112
+127,2,114
+128,2,116
+129,2,119
+130,2,120
+131,2,121
+132,2,131
+133,2,132
+134,2,134
+135,2,137
+136,2,171
+137,2,195
+138,2,201
+139,2,202
+140,2,210
+141,2,211
+142,2,215
+143,2,216
+144,2,217
+145,2,220
+146,2,222
+147,2,225
+148,2,226
+149,2,230
+150,2,236
+151,2,238
+152,2,240
+153,2,245
+154,2,350
+155,2,351
+156,2,354
+157,2,411
+158,2,424
+159,2,426
+160,2,428
+161,2,429
+162,2,430
+163,2,435
+164,2,436
+165,2,439
+166,2,441
+167,2,441/442
+168,2,442
+169,2,450
+170,2,451
+171,2,455
+172,2,456
+173,2,465
+174,2,501
+175,2,504
+176,2,505
+177,2,553
+178,2,554
+179,2,556
+180,2,558
+181,2,712
+182,2,713
+183,2,714
+184,2,716
+185,2,Worcester Line Shuttle
+186,2,Worcester Line Shuttle
+187,2,Franklin Line Shuttle
+188,2,Franklin Line Shuttle
+189,2,Franklin Line Shuttle
+190,2,Worcester Line Shuttle
+191,2,Shuttle
+192,2,Blue Line Shuttle
+193,2,Commuter Rail Shuttle
+194,2,North Side Commuter Rail Shuttle
+195,2,South Side Commuter Rail Shuttle
+196,2,Elevator Shuttle
+197,2,Fairmount Line Shuttle
+198,2,Fitchburg Line Shuttle
+199,2,Franklin/Foxboro Line Shuttle
+200,2,Green Line Shuttle
+201,2,Green Line B Shuttle
+202,2,Greenbush Line Shuttle
+203,2,Green Line C Shuttle
+204,2,Green Line D Shuttle
+205,2,Green Line E Shuttle
+206,2,Green Line Subway Shuttle
+207,2,Haverhill Line Shuttle
+208,2,Kingston Line Shuttle
+209,2,Lowell Line Shuttle
+210,2,Mattapan Line Shuttle
+211,2,Needham Line Shuttle
+212,2,Newburyport/Rockport Line Shuttle
+213,2,Orange Line Shuttle
+214,2,Providence/Stoughton Line Shuttle
+215,2,Red Line Shuttle
+216,2,Red Line Ashmont Shuttle
+217,2,Red Line Braintree Shuttle
+218,2,Red Line Trunk Shuttle
+219,2,Framingham/Worcester Line Shuttle
+220,2,Worcester Line Shuttle
+221,2,Green Line E Shuttle
+222,2,Red Line Shuttle
+223,2,Orange Line Shuttle
+224,2,Orange Line Shuttle
+225,2,Red Line Shuttle
+226,2,Red Line Shuttle
+227,2,Orange Line Shuttle
+228,2,Green Line B Shuttle
+229,2,Green Line B Shuttle
+230,2,Orange Line Shuttle
+231,2,Green Line D Shuttle
+232,2,Blue Line Shuttle
+233,2,Blue Line Shuttle
+234,2,Blue Line Shuttle
+235,2,Green Line D Shuttle
+236,2,Orange Line Shuttle
+237,2,Orange Line Shuttle
+238,2,Green Line D Shuttle
+239,2,Blue Line Shuttle
+240,2,Blue Line Shuttle
+241,2,Green Line E Shuttle
+242,2,Red Line Shuttle
+243,2,Red Line Shuttle
+244,2,Orange Line Shuttle
+245,2,Red Line Shuttle
+246,2,Orange Line Shuttle
+247,2,Red Line Shuttle
+248,2,Shuttle
+249,2,Green Line B Shuttle
+250,2,Blue Line Shuttle
+251,2,Red Line Shuttle
+252,2,Shuttle
+253,2,Red Line Shuttle
+254,2,Mattapan Line Shuttle
+255,2,Red Line Shuttle
+256,2,Red Line Shuttle
+257,2,Green Line C Shuttle
+258,2,Blue Line Shuttle
+259,2,Blue Line Shuttle
+260,2,Blue Line Shuttle
+261,2,Blue Line Shuttle
+262,2,Blue Line Shuttle
+263,2,Blue Line Shuttle
+264,2,Blue Line Shuttle
+265,2,Blue Line Shuttle
+266,2,Commuter Rail Shuttle
+267,2,Fairmount Line Shuttle
+268,2,Fitchburg Line Shuttle
+269,2,Fitchburg Line Shuttle
+270,2,Fitchburg Line Shuttle
+271,2,Fitchburg Line Shuttle
+272,2,Fitchburg Line Shuttle
+273,2,Green Line B Shuttle
+274,2,Green Line B Shuttle
+275,2,Green Line B Shuttle
+276,2,Green Line B Shuttle
+277,2,Green Line B Shuttle
+278,2,Green Line B Shuttle
+279,2,Green Line B Shuttle
+280,2,Green Line B Shuttle
+281,2,Green Line B Shuttle
+282,2,Green Line B Shuttle
+283,2,Green Line B Shuttle
+284,2,Green Line C Shuttle
+285,2,Green Line C Shuttle
+286,2,Green Line C Shuttle
+287,2,Green Line C Shuttle
+288,2,Green Line D Shuttle
+289,2,Green Line D Shuttle
+290,2,Green Line D Shuttle
+291,2,Green Line D Shuttle
+292,2,Green Line D Shuttle
+293,2,Green Line D Shuttle
+294,2,Green Line D Shuttle
+295,2,Green Line D Shuttle
+296,2,Green Line D Shuttle
+297,2,Green Line D Shuttle
+298,2,Green Line D Shuttle
+299,2,Green Line D Shuttle
+300,2,Green Line D Shuttle
+301,2,Green Line D Shuttle
+302,2,Green Line D Shuttle
+303,2,Green Line D Shuttle
+304,2,Green Line D Shuttle
+305,2,Green Line D Shuttle
+306,2,Green Line D Shuttle
+307,2,Green Line E Shuttle
+308,2,Green Line E Shuttle
+309,2,Green Line E Shuttle
+310,2,Green Line E Shuttle
+311,2,Green Line Shuttle
+312,2,Green Line Shuttle
+313,2,Green Line Shuttle
+314,2,Green Line Shuttle
+315,2,Green Line Shuttle
+316,2,Green Line Shuttle
+317,2,Green Line Shuttle
+318,2,Green Line Shuttle
+319,2,Greenbush Line Shuttle
+320,2,Haverhill Line Shuttle
+321,2,Haverhill Line Shuttle
+322,2,Haverhill Line Shuttle
+323,2,Haverhill Line Shuttle
+324,2,Haverhill Line Shuttle
+325,2,Haverhill Line Shuttle
+326,2,Haverhill Line Shuttle
+327,2,Haverhill Line Shuttle
+328,2,Haverhill Line Shuttle
+329,2,Haverhill Line Shuttle
+330,2,Kingston Line Shuttle
+331,2,Kingston Line Shuttle
+332,2,Kingston Line Shuttle
+333,2,Lowell Line Shuttle
+334,2,Lowell Line Shuttle
+335,2,Lowell Line Shuttle
+336,2,Lowell Line Shuttle
+337,2,Lowell Line Shuttle
+338,2,Needham Line Shuttle
+339,2,Needham Line Shuttle
+340,2,Newburyport Line Shuttle
+341,2,Newburyport Line Shuttle
+342,2,Newburyport Line Shuttle
+343,2,Newburyport Line Shuttle
+344,2,Newburyport Line Shuttle
+345,2,Newburyport Line Shuttle
+346,2,Newburyport Line Shuttle
+347,2,Newburyport Line Shuttle
+348,2,Newburyport Line Shuttle
+349,2,Newburyport/Rockport Line Shuttle
+350,2,Newburyport/Rockport Line Shuttle
+351,2,Newburyport/Rockport Line Shuttle
+352,2,Newburyport/Rockport Line Shuttle
+353,2,Newburyport/Rockport Line Shuttle
+354,2,Orange Line Shuttle
+355,2,Orange Line Shuttle
+356,2,Orange Line Shuttle
+357,2,Orange Line Shuttle
+358,2,Orange Line Shuttle
+359,2,Orange Line Shuttle
+360,2,Orange Line Shuttle
+361,2,Orange Line Shuttle
+362,2,Providence Line Shuttle
+363,2,Providence Line Shuttle
+364,2,Providence Line Shuttle
+365,2,Providence Line Shuttle
+366,2,Red Line Shuttle
+367,2,Red Line Shuttle
+368,2,Red Line Shuttle
+369,2,Red Line Shuttle
+370,2,Red Line Shuttle
+371,2,Red Line Shuttle
+372,2,Red Line Shuttle
+373,2,Red Line Shuttle
+374,2,Red Line Shuttle
+375,2,Red Line Shuttle
+376,2,Red Line Shuttle
+377,2,Red Line Shuttle
+378,2,Red Line Shuttle
+379,2,Red Line Shuttle
+380,2,Red Line Shuttle
+381,2,Red Line Shuttle
+382,2,Red Line Shuttle
+383,2,Red Line Shuttle
+384,2,Red Line Shuttle
+385,2,Red Line Shuttle
+386,2,Red Line Shuttle
+387,2,Red Line Shuttle
+388,2,Red Line Shuttle
+389,2,Red Line Shuttle
+390,2,Red Line Shuttle
+391,2,Red Line Shuttle
+392,2,Red/Mattapan Line Shuttle
+393,2,Rockport Line Shuttle
+394,2,Rockport Line Shuttle
+395,2,Rockport Line Shuttle
+396,2,Rockport Line Shuttle
+397,2,Rockport Line Shuttle
+398,2,Rockport Line Shuttle
+399,2,Rockport Line Shuttle
+400,2,Worcester Line Shuttle
+401,2,Worcester Line Shuttle
+402,2,Worcester Line Shuttle
+403,6,The RIDE

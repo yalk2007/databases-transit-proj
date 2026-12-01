@@ -17,7 +17,7 @@ create table neighborhood (
 );
 
 -- 3. census_tract table
--- a tract spanning two neighborhoods is assigned to the one with most of its population
+-- a tract spanning two neighborhoods is assigned to the one it overlaps most by area
 create table census_tract (
     tract_id varchar(11) primary key,
     neighborhood_id int not null,

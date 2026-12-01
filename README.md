@@ -1,0 +1,57 @@
+# Boston Public Transit Usage
+
+Raw downloads go in `raw/` (not committed). Scripts in `scripts/` turn them into
+`clean/`, one CSV per table in `create_database_publictransit.sql`. Run every script from this top folder.
+
+## 1. Download (put each item in the folder shown, unzipped)
+
+| What | Where to get it | Save to |
+|---|---|---|
+| 2020 census tract shapefile, Massachusetts | Census TIGER/Line Shapefiles, 2020, Census Tracts | `raw/tracts/` |
+| Boston neighborhood boundaries (2020 tract-based version) | data.boston.gov | `raw/neighborhoods/` |
+| ACS 5-year tables B01003, B19013, B01002, B03002, B08301, B25044 (Census Tract, Suffolk County, MA), one download per year | data.census.gov | `raw/acs/<table>/` |
+| MBTA GTFS feed | MBTA developers / GTFS page | `raw/mbta_gtfs/` |
+| Monthly Ridership By Mode and Line | mbta-massdot.opendata.arcgis.com | `raw/mbta_ridership/` |
+| Bluebikes station list | bluebikes.com/system-data | `raw/bluebikes_stations/` |
+| Bluebikes trip history, years we're comparing | bluebikes.com/system-data | `raw/bluebikes/` |
+| Vision Zero Crash Records | data.boston.gov | `raw/crashes/` |
+
+## 2. Install
+
+    pip install pandas geopandas
+
+## 3. Run in this order
+
+    python scripts/01_geography.py        # neighborhood, census_tract
+    python scripts/02_demographics.py     # tract_demographic
+    python scripts/03_stations_routes.py  # transit_mode, route, station, route_station
+    python scripts/04_bike_usage.py       # bike_usage
+    python scripts/05_route_ridership.py  # route_ridership
+    python scripts/06_collisions.py       # collision
+
+Lines marked `# CHECK` hold column names that may differ in your download; a script
+stops with the real column names if one is wrong. `clean/fare_schedule.csv` is filled
+in by hand from MBTA fare announcements.
+
+## Rules for the group
+
+- Never edit anything in `raw/`; change the script and rerun it.
+- Each script has one owner who regenerates its CSVs.
+- Read clean files with pandas (`dtype={'tract_id': str}`); don't save them from Excel.
+
+## Cleaning decisions
+
+- Tracts: 2020 boundaries; each assigned to the neighborhood it overlaps most by area.
+- Stations: MBTA parent stations + Boston Bluebikes docks; stations outside Boston dropped.
+- Collisions: nearest station within 800 m, otherwise none. Source times are UTC and are
+  stored as Boston local time.
+- The RIDE: one mode with one route; systemwide monthly ridership only.
+- Ridership: the current "Monthly Ridership By Mode and Line" dataset (July 2018 on), not
+  the "(archive)" one. It reports Red, Orange, Blue, Mattapan and The RIDE individually;
+  Green Line, Silver Line, bus, commuter rail and ferry are mode totals only, so those
+  routes have no route_ridership rows.
+- Bluebikes: trips are matched to the current station list by name. An old Boston name
+  whose trip coordinates are within 50 m of a current station counts as that station
+  renamed (`NAME_FIXES` in script 04); trips at stations outside Boston are dropped.
+- Years compared: ACS 5-year 2020 and 2024 (2020 is the first on 2020 tract boundaries);
+  Bluebikes 2019 and 2024.
