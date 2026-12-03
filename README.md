@@ -29,18 +29,6 @@ Raw downloads go in `raw/` (not committed). Scripts in `scripts/` turn them into
     python scripts/05_route_ridership.py  # route_ridership
     python scripts/06_collisions.py       # collision
 
-## 4. Load into MySQL
-
-Make sure MySQL Server is running, then:
-
-    pip install pandas sqlalchemy pymysql
-    python scripts/07_load_mysql.py
-
-It asks for your MySQL root password, rebuilds the `publictransit` database from
-`create_database_publictransit.sql`, loads every table parents-first (blank cells become
-NULL) and prints a row-count check. Rerun it any time you want a fresh copy.
-Takes a few seconds.
-
 Lines marked `# CHECK` hold column names that may differ in your download; a script
 stops with the real column names if one is wrong. `clean/fare_schedule.csv` is filled
 in by hand from MBTA fare announcements.
