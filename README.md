@@ -29,6 +29,19 @@ Raw downloads go in `raw/` (not committed). Scripts in `scripts/` turn them into
     python scripts/05_route_ridership.py  # route_ridership
     python scripts/06_collisions.py       # collision
 
+Rerun 04 and 06 whenever 03 changes, since station IDs can shift.
+
+## 4. Load into MySQL
+
+Run from this top folder:
+
+    mysql -u root -p < create_database_publictransit.sql
+    mysql --local-infile=1 -u root -p < load_data_publictransit.sql
+
+The server must allow local loads once (`SET GLOBAL local_infile = 1;`). In MySQL Workbench,
+add `OPT_LOCAL_INFILE=1` under the connection's Advanced > Others, and use full paths to
+`clean/` in the load script. The script ends with row counts to check against the CSVs.
+
 Lines marked `# CHECK` hold column names that may differ in your download; a script
 stops with the real column names if one is wrong. `clean/fare_schedule.csv` is filled
 in by hand from MBTA fare announcements.
@@ -42,8 +55,10 @@ in by hand from MBTA fare announcements.
 ## Cleaning decisions
 
 - Tracts: 2020 boundaries; each assigned to the neighborhood it overlaps most by area.
-- Stations: MBTA parent stations + Boston Bluebikes docks; stations outside Boston dropped.
-- Collisions: nearest station within 800 m, otherwise none. Source times are UTC and are
+- Stations: MBTA parent stations, plus standalone non-bus stops (ferry docks have no parent
+  station), + Boston Bluebikes docks; stations outside Boston dropped. Bus stops aren't stations.
+- Collisions: nearest station within 800 m, otherwise none. A crash just outside every tract
+  (bridges, piers, shoreline) goes to the nearest tract within 150 m; farther ones get no tract. Source times are UTC and are
   stored as Boston local time.
 - The RIDE: one mode with one route; systemwide monthly ridership only.
 - Ridership: the current "Monthly Ridership By Mode and Line" dataset (July 2018 on), not
@@ -59,3 +74,14 @@ in by hand from MBTA fare announcements.
   renamed (`NAME_FIXES` in script 04); trips at stations outside Boston are dropped.
 - Years compared: ACS 5-year 2020 and 2024 (2020 is the first on 2020 tract boundaries);
   Bluebikes 2019 and 2024.
+
+## Fare sources (`clean/fare_schedule.csv`)
+
+- MBTA, 2016 to 2019, and current MBTA prices (no MBTA fare increase since July 1, 2019):
+  https://www.mbta.com/fare-proposal-2019/fare-prices ("Until June 30, 2019" / "As of July 1, 2019").
+  The "until June 30, 2019" prices date from the July 1, 2016 increase:
+  https://www.masstransitmag.com/technology/fare-collection/press-release/12227683/
+- Current MBTA prices checked against https://www.mbta.com/fares/commuter-rail-fares/zones and
+  https://www.mbta.com/fares/ferry-fares
+- Bluebikes: annual $119 to $129 in January 2023 (https://patch.com/massachusetts/brookline/bluebikes-price-increases-take-effect-soon),
+  $129 to $133.50 on April 11, 2024 (https://985thesportshub.com/2024/03/14/boston-bluebikes-rate-changes/)

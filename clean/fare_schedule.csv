@@ -1,1 +1,20 @@
 fare_id,mode_id,fare_type,price,effective_start,effective_end
+1,1,Single ride (CharlieCard),2.25,2016-07-01,2019-06-30
+2,1,Single ride (CharlieCard),2.40,2019-07-01,
+3,1,Monthly LinkPass (subway + local bus),84.50,2016-07-01,2019-06-30
+4,1,Monthly LinkPass (subway + local bus),90.00,2019-07-01,
+5,2,Single ride (CharlieCard),1.70,2016-07-01,
+6,3,Zone 1A one-way,2.25,2016-07-01,2019-06-30
+7,3,Zone 1A one-way,2.40,2019-07-01,
+8,3,Zone 4 one-way,8.25,2016-07-01,2019-06-30
+9,3,Zone 4 one-way,8.75,2019-07-01,
+10,4,Charlestown one-way,3.50,2016-07-01,2019-06-30
+11,4,Charlestown one-way,3.70,2019-07-01,
+12,4,Hingham/Hull to Boston one-way,9.25,2016-07-01,2019-06-30
+13,4,Hingham/Hull to Boston one-way,9.75,2019-07-01,
+14,5,Annual membership,129.00,2023-01-01,2024-04-10
+15,5,Annual membership,133.50,2024-04-11,
+16,6,ADA one-way,3.15,2016-07-01,2019-06-30
+17,6,ADA one-way,3.35,2019-07-01,
+18,6,Premium (non-ADA) one-way,5.25,2016-07-01,2019-06-30
+19,6,Premium (non-ADA) one-way,5.60,2019-07-01,
