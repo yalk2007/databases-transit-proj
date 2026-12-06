@@ -17,6 +17,9 @@ NAME_FIXES = {
     'B.U. Central - 725 Comm. Ave.': 'B.U. Central T Stop - 725 Commonwealth Ave',   # 0 m
     'Bartlett St at John Elliot Sq': 'Bartlett St at John Eliot Sq',   # 0 m
     'Big Papi Station': 'Lansdowne T Stop',   # 0 m
+    # seasonal dock: winter spot is 13 m from the renamed station, which has no trips of
+    # its own in 2019 or 2024; summer spot is ~230 m west, at Arlington St
+    'Boylston St at Arlington St': 'Boylston St at Charles St',   # 13 m
     'Boston Public Market': 'Boston Public Market - Surface Rd at Sudbury St',   # 10 m
     'Centre St. at Allandale St.': 'Centre St at Allandale St',   # 0 m
     'Charles St S at Stuart': 'Charles St S at Stuart St',   # 0 m
