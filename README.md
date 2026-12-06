@@ -18,7 +18,7 @@ Raw downloads go in `raw/` (not committed). Scripts in `scripts/` turn them into
 
 ## 2. Install
 
-    pip install pandas geopandas
+    pip install pandas geopandas matplotlib   # matplotlib only for scripts/viz_*.py
 
 ## 3. Run in this order
 
