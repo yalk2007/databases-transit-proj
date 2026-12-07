@@ -118,7 +118,13 @@ create table bike_usage (
         foreign key (station_id) references station(station_id)
 );
 
--- 11. collision table
+-- 11. collision type table 
+create table collision_type (
+    type_code varchar(10) primary key,
+    type_name varchar(50) not null unique
+);
+
+-- 12. collision table
 create table collision (
     collision_id int auto_increment primary key,
     tract_id varchar(11),
@@ -130,5 +136,7 @@ create table collision (
     constraint fk_collision_tract
         foreign key (tract_id) references census_tract(tract_id),
     constraint fk_collision_station
-        foreign key (nearest_station_id) references station(station_id)
+        foreign key (nearest_station_id) references station(station_id), 
+    constraint fk_collision_type
+        foreign key (collision_type) references collision_type(type_code)
 );
