@@ -129,6 +129,15 @@ set bike_usage_id = nullif(@bike_usage_id, ''),
     trips_started = nullif(@trips_started, ''),
     trips_ended = nullif(@trips_ended, '');
 
+load data local infile 'clean/collision_type.csv'
+into table collision_type
+fields terminated by ',' optionally enclosed by '"'
+lines terminated by '\n'
+ignore 1 lines
+(@type_code, @type_name)
+set type_code = nullif(@type_code, ''),
+    type_name = nullif(@type_name, '');
+
 load data local infile 'clean/collision.csv'
 into table collision
 fields terminated by ',' optionally enclosed by '"'
@@ -164,7 +173,9 @@ select 'route_station' as table_name, count(*) as row_count from route_station
 union all
 select 'bike_usage' as table_name, count(*) as row_count from bike_usage
 union all
-select 'collision' as table_name, count(*) as row_count from collision;
+select 'collision' as table_name, count(*) as row_count from collision
+union all
+select 'collision_type' as table_name, count(*) as row_count from collision_type;
 
 -- spot check: crashes per neighborhood with the nearest station's mode
 select n.name as neighborhood, m.mode_name as nearest_station_mode, count(*) as collisions
@@ -176,3 +187,4 @@ join transit_mode m on m.mode_id = s.mode_id
 group by n.name, m.mode_name
 order by collisions desc
 limit 10;
+
