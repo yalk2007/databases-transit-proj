@@ -12,7 +12,7 @@ fare_id,mode_id,fare_type,price,effective_start,effective_end
 11,4,Charlestown one-way,3.70,2019-07-01,
 12,4,Hingham/Hull to Boston one-way,9.25,2016-07-01,2019-06-30
 13,4,Hingham/Hull to Boston one-way,9.75,2019-07-01,
-14,5,Annual membership,129.00,2023-01-01,2024-04-10
+14,5,Annual membership,129.00,2023-01-28,2024-04-10
 15,5,Annual membership,133.50,2024-04-11,
 16,6,ADA one-way,3.15,2016-07-01,2019-06-30
 17,6,ADA one-way,3.35,2019-07-01,

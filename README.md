@@ -18,7 +18,7 @@ Raw downloads go in `raw/` (not committed). Scripts in `scripts/` turn them into
 
 ## 2. Install
 
-    pip install pandas geopandas
+    pip install pandas geopandas matplotlib   # matplotlib only for scripts/viz_*.py
 
 ## 3. Run in this order
 
@@ -83,5 +83,5 @@ in by hand from MBTA fare announcements.
   https://www.masstransitmag.com/technology/fare-collection/press-release/12227683/
 - Current MBTA prices checked against https://www.mbta.com/fares/commuter-rail-fares/zones and
   https://www.mbta.com/fares/ferry-fares
-- Bluebikes: annual $119 to $129 in January 2023 (https://patch.com/massachusetts/brookline/bluebikes-price-increases-take-effect-soon),
+- Bluebikes: annual $119 to $129 on January 28, 2023 (https://patch.com/massachusetts/brookline/bluebikes-price-increases-take-effect-soon),
   $129 to $133.50 on April 11, 2024 (https://985thesportshub.com/2024/03/14/boston-bluebikes-rate-changes/)
